@@ -3,4 +3,78 @@
 <div style="text-align:center;padding:20px 0;">
     <img src="logo.png" alt="DUMMY BNK" style="display:block;width:60%;max-width:220px;height:auto;margin:0 auto;">
 </div>
-<aside></aside><main id="main"><div class="shape a"></div><div class="shape b"></div><div class="shape c"></div><form id="form"><input id="qr" aria-label="Sample reference" placeholder="Please Enter QR Code :" required><button>Check</button></form><p id="message" role="status"></p><table id="results" hidden><tbody></tbody></table></main><script>const fields=['CIF NAME','ACCOUNT NUMBER','CURRENCY','STATUS','STATEMENT BRANCH','ACCOUNT BRANCH','STATEMENT TOTAL CREDIT','STATEMENT TOTAL DEBIT','STATEMENT BALANCE','STATEMENT ISSUE DATE','STATEMENT FROM DATE','STATEMENT TO DATE'];const values=['Sample Person','DEMO-ACCOUNT','USD (sample)','Sample only','Example branch','Example branch','100.00 (sample)','20.00 (sample)','80.00 (sample)','01/01/2026','01/12/2025','31/12/2025'];const q=document.getElementById('qr'),r=document.getElementById('results'),m=document.getElementById('message');q.value=new URLSearchParams(location.search).get('qr')||'';document.querySelector('form').addEventListener('submit',e=>{e.preventDefault();r.hidden=true;if(q.value.trim()!=='101-111-2026'){m.textContent='No record found.';return;}document.getElementById('main').classList.add('checked');m.textContent='Bank Statement record';r.tBodies[0].replaceChildren();fields.forEach((f,i)=>{const row=r.tBodies[0].insertRow();row.insertCell().textContent=values[i];const th=document.createElement('th');th.scope='row';th.textContent=':'+f;row.append(th)});r.hidden=false;});</script></html>
+<aside>DEMONSTRATION – FICTIONAL SAMPLE DATA ONLY</aside><main id="main"><div class="shape a"></div><div class="shape b"></div><div class="shape c"></div><form id="form"><input id="qr" aria-label="Sample reference" placeholder="Please Enter QR Code :" required><button>Check</button></form><p id="message" role="status"></p><table id="results" hidden><tbody></tbody></table></main><script>const fields=['CIF NAME','ACCOUNT NUMBER','CURRENCY','STATUS','STATEMENT BRANCH','ACCOUNT BRANCH','STATEMENT TOTAL CREDIT','STATEMENT TOTAL DEBIT','STATEMENT BALANCE','STATEMENT ISSUE DATE','STATEMENT FROM DATE','STATEMENT TO DATE'];
+// Fictional demonstration records only. Never add real banking data.
+const records = {
+  "101-111-2026": [
+    "Sample Person",
+    "DEMO-ACCOUNT",
+    "USD (sample)",
+    "Sample only",
+    "Example branch",
+    "Example branch",
+    "100.00 (sample)",
+    "20.00 (sample)",
+    "80.00 (sample)",
+    "01/01/2026",
+    "01/12/2025",
+    "31/12/2025"
+  ],
+  "101-112-2026": [
+    "Fictional Sample 2",
+    "DEMO-ACCOUNT-002",
+    "USD (sample)",
+    "Sample only",
+    "Example branch",
+    "Example branch",
+    "200.00 (sample)",
+    "40.00 (sample)",
+    "160.00 (sample)",
+    "01/01/2026",
+    "01/12/2025",
+    "31/12/2025"
+  ],
+  "101-113-2026": [
+    "Fictional Sample 3",
+    "DEMO-ACCOUNT-003",
+    "USD (sample)",
+    "Sample only",
+    "Example branch",
+    "Example branch",
+    "300.00 (sample)",
+    "60.00 (sample)",
+    "240.00 (sample)",
+    "01/01/2026",
+    "01/12/2025",
+    "31/12/2025"
+  ],
+  "101-114-2026": [
+    "Fictional Sample 4",
+    "DEMO-ACCOUNT-004",
+    "USD (sample)",
+    "Sample only",
+    "Example branch",
+    "Example branch",
+    "400.00 (sample)",
+    "80.00 (sample)",
+    "320.00 (sample)",
+    "01/01/2026",
+    "01/12/2025",
+    "31/12/2025"
+  ],
+  "101-115-2026": [
+    "Fictional Sample 5",
+    "DEMO-ACCOUNT-005",
+    "USD (sample)",
+    "Sample only",
+    "Example branch",
+    "Example branch",
+    "500.00 (sample)",
+    "100.00 (sample)",
+    "400.00 (sample)",
+    "01/01/2026",
+    "01/12/2025",
+    "31/12/2025"
+  ]
+};
+const q=document.getElementById('qr'),r=document.getElementById('results'),m=document.getElementById('message');q.value=new URLSearchParams(location.search).get('qr')||'';document.querySelector('form').addEventListener('submit',e=>{e.preventDefault();r.hidden=true;const code=q.value.trim();const values=Object.hasOwn(records,code)?records[code]:null;if(!values){m.textContent='No record found.';return;}document.getElementById('main').classList.add('checked');m.textContent='Fictional sample record — not a bank verification';r.tBodies[0].replaceChildren();fields.forEach((f,i)=>{const row=r.tBodies[0].insertRow();row.insertCell().textContent=values[i];const th=document.createElement('th');th.scope='row';th.textContent=':'+f;row.append(th)});r.hidden=false;});</script></html>
